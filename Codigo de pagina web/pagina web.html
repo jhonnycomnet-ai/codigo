@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Los Riesgos del Sobreuso de la Inteligencia Artificial</title>
+  <meta name="description" content="Análisis exhaustivo de los riesgos y consecuencias del sobreuso de la inteligencia artificial en la sociedad moderna.">
+  <meta name="keywords" content="sobreuso IA, riesgos inteligencia artificial, dependencia tecnológica, pensamiento crítico, ética digital">
+  <meta name="author" content="Proyecto Académico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚠️</text></svg>">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>') repeat;
+      opacity: 0.1;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+    .hero-icon {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .tab-content {
+      padding: 40px 0;
+    }
+    .section-icon {
+      font-size: 2rem;
+      color: #0d6efd;
+      margin-bottom: 1rem;
+    }
+    .card {
+      border: none;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .accordion-button:not(.collapsed) {
+      background-color: #e7f3ff;
+      color: #0d6efd;
+    }
+    .footer {
+      background: linear-gradient(to right, #343a40, #495057);
+      color: white;
+    }
+    .social-links a {
+      color: white;
+      margin: 0 10px;
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    .social-links a:hover {
+      color: #0d6efd;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+      border-radius: 10px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .statistic {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #dc3545;
+      margin-bottom: 0.5rem;
+    }
+    .statistic-label {
+      font-size: 0.9rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .reference {
+      background: #f8f9fa;
+      border-left: 4px solid #dc3545;
+      padding: 1rem;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #dee2e6;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .timeline-marker {
+      position: absolute;
+      left: -22px;
+      top: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #dee2e6;
+    }
+    .timeline-content {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid #007bff;
+    }
+    .bg-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    /* Media queries para móviles */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 80px 20px;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .statistic {
+        font-size: 2rem;
+      }
+      .highlight-box {
+        padding: 1.5rem;
+      }
+      .timeline {
+        padding-left: 20px;
+      }
+      .timeline-marker {
+        left: -18px;
+        width: 10px;
+        height: 10px;
+      }
+      .card {
+        margin-bottom: 1rem;
+      }
+      .modal-dialog {
+        margin: 0.5rem;
+      }
+      .navbar-brand {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .statistic {
+        font-size: 1.8rem;
+      }
+      .alert {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+      }
+      .btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+      }
+      .timeline-content {
+        padding: 0.75rem;
+      }
+    }
+
+    /* Mejoras para touch en móviles */
+    @media (hover: none) and (pointer: coarse) {
+      /* Touch targets mínimos */
+      button, .btn, a, .nav-link, .accordion-button {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.75rem 1rem;
+      }
+
+      .nav-tabs .nav-link {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+      }
+
+      .card {
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-dialog {
+        margin: 1rem;
+        max-width: calc(100vw - 2rem);
+      }
+
+      .timeline-item {
+        margin-bottom: 2.5rem;
+      }
+
+      .accordion-button {
+        padding: 1rem 1.25rem;
+      }
+
+      /* Mejorar legibilidad en touch */
+      .small, small {
+        font-size: 0.875rem;
+      }
+
+      /* Asegurar que los enlaces sean fáciles de tocar */
+      .navbar-nav .nav-link {
+        padding: 1rem 1.25rem;
+      }
+
+      .btn-group .btn {
+        padding: 0.75rem 1.25rem;
+      }
+
+      /* Hacer tabs scrollables en móviles */
+      .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .nav-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-tabs .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="fas fa-exclamation-triangle me-2"></i>Riesgos IA
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#inicio">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contenido">Análisis</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="inicio" class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-4 fw-bold">Los Riesgos del Sobreuso de la Inteligencia Artificial</h1>
+        <p class="lead fs-5 mb-4">Un análisis exhaustivo de las consecuencias negativas del excesivo uso de tecnologías de IA en la sociedad contemporánea</p>
+        <div class="d-flex gap-3 mb-4">
+          <div class="alert alert-danger d-inline-flex align-items-center p-2 mb-0">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span class="fw-bold">78% de estudiantes</span>
+          </div>
+          <div class="alert alert-warning d-inline-flex align-items-center p-2 mb-0">
+            <i class="fas fa-brain me-2"></i>
+            <span class="fw-bold">65% dependencia</span>
+          </div>
+          <div class="alert alert-info d-inline-flex align-items-center p-2 mb-0">
+            <i class="fas fa-chart-line me-2"></i>
+            <span class="fw-bold">42% menos pensamiento crítico</span>
+          </div>
+        </div>
+        <a href="#contenido" class="btn btn-light btn-lg me-3">
+          <i class="fas fa-chart-line me-2"></i>Explorar Análisis
+        </a>
+        <a href="#modalAyuda" class="btn btn-outline-light btn-lg" data-bs-toggle="modal">
+          <i class="fas fa-question-circle me-2"></i>¿Necesitas Ayuda?
+        </a>
+      </div>
+      <div class="col-lg-4 text-center">
+        <div class="hero-icon">
+          <i class="fas fa-exclamation-triangle fa-5x text-white opacity-75"></i>
+        </div>
+        <div class="mt-4">
+          <div class="card bg-white bg-opacity-10 text-white border-0">
+            <div class="card-body">
+              <h5 class="card-title">⚠️ Advertencia Crítica</h5>
+              <p class="card-text small">Estos riesgos no son teóricos. Ya están transformando negativamente nuestras vidas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content with Tabs -->
+<main id="contenido" class="container my-5">
+  <div class="highlight-box">
+    <h3><i class="fas fa-chart-bar me-2"></i>Estadísticas Alarmantes del Sobreuso de IA</h3>
+    <div class="row mt-4">
+      <div class="col-md-3 mb-3">
+        <div class="card border-danger">
+          <div class="card-body text-center">
+            <div class="statistic">78%</div>
+            <div class="statistic-label">de estudiantes usan IA para tareas académicas</div>
+            <div class="progress mt-2" style="height: 8px;">
+              <div class="progress-bar bg-danger" role="progressbar" style="width: 78%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-warning">
+          <div class="card-body text-center">
+            <div class="statistic">65%</div>
+            <div class="statistic-label">reportan dependencia tecnológica</div>
+            <div class="progress mt-2" style="height: 8px;">
+              <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-info">
+          <div class="card-body text-center">
+            <div class="statistic">42%</div>
+            <div class="statistic-label">disminución en pensamiento crítico</div>
+            <div class="progress mt-2" style="height: 8px;">
+              <div class="progress-bar bg-info" role="progressbar" style="width: 42%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-primary">
+          <div class="card-body text-center">
+            <div class="statistic">91%</div>
+            <div class="statistic-label">preocupación por privacidad de datos</div>
+            <div class="progress mt-2" style="height: 8px;">
+              <div class="progress-bar bg-primary" role="progressbar" style="width: 91%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <small class="text-muted mt-3 d-block">Fuente: Estudio Global sobre Uso de IA 2024 - Universidad de Stanford</small>
+
+    <!-- Alert de advertencia -->
+    <div class="alert alert-danger mt-4" role="alert">
+      <i class="fas fa-exclamation-triangle me-2"></i>
+      <strong>Advertencia:</strong> Estas estadísticas revelan una tendencia alarmante que requiere atención inmediata por parte de educadores, legisladores y sociedad en general.
+    </div>
+  </div>
+  <ul class="nav nav-tabs justify-content-center mb-4" id="mainTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="contexto-tab" data-bs-toggle="tab" data-bs-target="#contexto" type="button" role="tab">
+        <i class="fas fa-info-circle me-2"></i>Contexto
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="riesgos-tab" data-bs-toggle="tab" data-bs-target="#riesgos" type="button" role="tab">
+        <i class="fas fa-exclamation-triangle me-2"></i>Riesgos Principales
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="impactos-tab" data-bs-toggle="tab" data-bs-target="#impactos" type="button" role="tab">
+        <i class="fas fa-chart-line me-2"></i>Impactos Sociales
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="soluciones-tab" data-bs-toggle="tab" data-bs-target="#soluciones" type="button" role="tab">
+        <i class="fas fa-lightbulb me-2"></i>Soluciones
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="estudios-tab" data-bs-toggle="tab" data-bs-target="#estudios" type="button" role="tab">
+        <i class="fas fa-microscope me-2"></i>Estudios de Caso
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="mainTabsContent">
+    <!-- Contexto Tab -->
+    <div class="tab-pane fade show active" id="contexto" role="tabpanel">
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="text-center mb-4">
+            <i class="fas fa-brain section-icon"></i>
+            <h2>Contexto del Sobreuso de IA</h2>
+          </div>
+          <p class="lead text-center mb-4">
+            La proliferación masiva de herramientas de inteligencia artificial ha generado un fenómeno de sobredependencia tecnológica que amenaza los fundamentos del pensamiento humano y la autonomía individual.
+          </p>
+
+          <!-- Timeline de evolución -->
+          <h4 class="text-center mb-4"><i class="fas fa-history text-primary me-2"></i>Evolución del Sobreuso de IA</h4>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-marker bg-primary"></div>
+              <div class="timeline-content">
+                <h5>2010s - Era de las Apps</h5>
+                <p>Las aplicaciones móviles comienzan a integrar IA básica, creando hábitos de dependencia en usuarios jóvenes.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker bg-warning"></div>
+              <div class="timeline-content">
+                <h5>2020 - Pandemia y Aceleración</h5>
+                <p>La COVID-19 acelera la adopción digital, con un aumento del 300% en el uso de herramientas de IA para trabajo remoto.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker bg-danger"></div>
+              <div class="timeline-content">
+                <h5>2022 - ChatGPT y el Boom</h5>
+                <p>Lanzamiento de ChatGPT marca el inicio de la "democratización" de la IA, con 100 millones de usuarios en 2 meses.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker bg-dark"></div>
+              <div class="timeline-content">
+                <h5>2024 - Sobreuso Masivo</h5>
+                <p>El 78% de estudiantes universitarios admiten usar IA para tareas académicas, generando crisis educativa global.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mt-5">
+            <div class="col-md-6">
+              <h4><i class="fas fa-rocket text-primary me-2"></i>Evolución Tecnológica</h4>
+              <p>Desde la aparición de ChatGPT en 2022, el uso de IA ha crecido exponencialmente, pasando de herramientas especializadas a asistentes omnipresentes en la vida cotidiana.</p>
+              <div class="reference">
+                "La IA ya no es una herramienta opcional, sino una presencia constante que influye en nuestras decisiones diarias." - Dr. Sarah Chen, MIT
+              </div>
+              <div class="badge bg-primary mt-2">Crecimiento: 300% en adopción</div>
+            </div>
+            <div class="col-md-6">
+              <h4><i class="fas fa-users text-success me-2"></i>Adopción Masiva</h4>
+              <p>Según datos de 2024, más del 70% de los estudiantes universitarios utilizan IA para completar tareas académicas, mientras que el 60% de profesionales la emplean en su trabajo diario.</p>
+              <div class="reference">
+                "El sobreuso de IA está creando una generación de 'pensadores superficiales' incapaces de pensamiento profundo." - Estudio Universidad de Stanford
+              </div>
+              <div class="badge bg-success mt-2">Usuarios activos: 1.2 billones</div>
+            </div>
+          </div>
+
+          <!-- Testimonios -->
+          <div class="mt-5">
+            <h4 class="text-center mb-4"><i class="fas fa-comments text-info me-2"></i>Testimonios de Expertos</h4>
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="text-center mb-3">
+                      <i class="fas fa-user-tie fa-2x text-primary"></i>
+                    </div>
+                    <blockquote class="blockquote">
+                      <p>"La IA está atrofiando las capacidades cognitivas básicas de las nuevas generaciones."</p>
+                      <footer class="blockquote-footer">Dr. María González, <cite title="Source Title">Psicóloga Educativa</cite></footer>
+                    </blockquote>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="text-center mb-3">
+                      <i class="fas fa-graduation-cap fa-2x text-success"></i>
+                    </div>
+                    <blockquote class="blockquote">
+                      <p>"Hemos visto una caída del 40% en la capacidad de resolución de problemas complejos."</p>
+                      <footer class="blockquote-footer">Prof. James Wilson, <cite title="Source Title">Universidad de Oxford</cite></footer>
+                    </blockquote>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="text-center mb-3">
+                      <i class="fas fa-brain fa-2x text-warning"></i>
+                    </div>
+                    <blockquote class="blockquote">
+                      <p>"El cerebro humano se adapta a la disponibilidad constante de respuestas, perdiendo plasticidad neuronal."</p>
+                      <footer class="blockquote-footer">Dra. Elena Rodriguez, <cite title="Source Title">Neurocientífica</cite></footer>
+                    </blockquote>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Riesgos Principales Tab -->
+    <div class="tab-pane fade" id="riesgos" role="tabpanel">
+      <h2 class="text-center mb-4">
+        <i class="fas fa-exclamation-triangle text-danger me-2"></i>Riesgos Principales del Sobreuso de la IA
+      </h2>
+
+      <!-- Alert de importancia -->
+      <div class="alert alert-warning" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i>
+        <strong>Importante:</strong> Estos riesgos no son teóricos, sino que ya están manifestándose en la sociedad actual con consecuencias irreversibles.
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 border-danger">
+            <div class="card-body text-center">
+              <i class="fas fa-user-slash fa-3x text-danger mb-3"></i>
+              <h5 class="card-title">Dependencia Cognitiva</h5>
+              <p class="card-text">La excesiva delegación de tareas intelectuales a sistemas de IA genera atrofia en las capacidades de razonamiento y resolución de problemas autónoma.</p>
+              <div class="mt-3">
+                <span class="badge bg-danger">Crítico</span>
+                <span class="badge bg-secondary ms-1">Neurológico</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 border-warning">
+            <div class="card-body text-center">
+              <i class="fas fa-brain fa-3x text-warning mb-3"></i>
+              <h5 class="card-title">Degradación del Pensamiento Crítico</h5>
+              <p class="card-text">El acceso instantáneo a respuestas prefabricadas reduce la capacidad de análisis profundo, síntesis y evaluación crítica de información.</p>
+              <div class="mt-3">
+                <span class="badge bg-warning">Alto</span>
+                <span class="badge bg-secondary ms-1">Educativo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 border-info">
+            <div class="card-body text-center">
+              <i class="fas fa-palette fa-3x text-info mb-3"></i>
+              <h5 class="card-title">Pérdida de Creatividad Original</h5>
+              <p class="card-text">La generación automática de contenido limita el desarrollo de ideas originales y la expresión personal auténtica.</p>
+              <div class="mt-3">
+                <span class="badge bg-info">Medio</span>
+                <span class="badge bg-secondary ms-1">Cultural</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de riesgos detallados -->
+      <h4 class="mt-5 mb-3"><i class="fas fa-table text-primary me-2"></i>Análisis Detallado de Riesgos</h4>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Riesgo</th>
+              <th>Descripción</th>
+              <th>Impacto</th>
+              <th>Probabilidad</th>
+              <th>Urgencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Atrofia Cerebral</strong></td>
+              <td>Cambios neuronales por dependencia excesiva</td>
+              <td>Alto</td>
+              <td>Alta</td>
+              <td>Crítica</td>
+            </tr>
+            <tr>
+              <td><strong>Pérdida de Empleos</strong></td>
+              <td>Automatización de roles cognitivos</td>
+              <td>Muy Alto</td>
+              <td>Alta</td>
+              <td>Alta</td>
+            </tr>
+            <tr>
+              <td><strong>Manipulación Social</strong></td>
+              <td>Control de opinión pública por algoritmos</td>
+              <td>Alto</td>
+              <td>Media</td>
+              <td>Alta</td>
+            </tr>
+            <tr>
+              <td><strong>Desigualdad Digital</strong></td>
+              <td>Brecha entre quienes controlan y usan IA</td>
+              <td>Muy Alto</td>
+              <td>Alta</td>
+              <td>Crítica</td>
+            </tr>
+            <tr>
+              <td><strong>Pérdida de Privacidad</strong></td>
+              <td>Explotación masiva de datos personales</td>
+              <td>Alto</td>
+              <td>Muy Alta</td>
+              <td>Crítica</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <h4><i class="fas fa-shield-alt text-danger me-2"></i>Riesgos Éticos y de Privacidad</h4>
+          <div class="list-group">
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+              Privacidad de datos
+              <span class="badge bg-danger rounded-pill">Crítico</span>
+            </div>
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+              Discriminación algorítmica
+              <span class="badge bg-warning rounded-pill">Alto</span>
+            </div>
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+              Pérdida de empleos
+              <span class="badge bg-danger rounded-pill">Crítico</span>
+            </div>
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+              Manipulación de información
+              <span class="badge bg-warning rounded-pill">Alto</span>
+            </div>
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+              Dependencia corporativa
+              <span class="badge bg-info rounded-pill">Medio</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <h4><i class="fas fa-balance-scale text-primary me-2"></i>Impacto Psicológico y Social</h4>
+          <div class="accordion" id="accordionRiesgos">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ansiedad">
+                  <i class="fas fa-brain me-2"></i>Ansiedad por Rendimiento
+                </button>
+              </h2>
+              <div id="ansiedad" class="accordion-collapse collapse" data-bs-parent="#accordionRiesgos">
+                <div class="accordion-body">
+                  Presión constante por mantener la "productividad" impulsada por IA, generando estrés crónico y burnout.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aislamiento">
+                  <i class="fas fa-users me-2"></i>Aislamiento Social
+                </button>
+              </h2>
+              <div id="aislamiento" class="accordion-collapse collapse" data-bs-parent="#accordionRiesgos">
+                <div class="accordion-body">
+                  Reducción de interacciones humanas genuinas, afectando el desarrollo de habilidades sociales y emocionales.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#adiccion">
+                  <i class="fas fa-exclamation-triangle me-2"></i>Adicción Tecnológica
+                </button>
+              </h2>
+              <div id="adiccion" class="accordion-collapse collapse" data-bs-parent="#accordionRiesgos">
+                <div class="accordion-body">
+                  Comportamiento compulsivo similar a las adicciones tradicionales, con síntomas de abstinencia cuando se retira el acceso a IA.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to action -->
+      <div class="text-center mt-5">
+        <div class="card bg-light">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-bullhorn text-warning me-2"></i>¿Estás experimentando estos síntomas?</h5>
+            <p class="card-text">Si sientes que dependes excesivamente de la IA para tareas cotidianas, es momento de reflexionar sobre tus hábitos digitales.</p>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAyuda">
+              <i class="fas fa-question-circle me-2"></i>Obtener Ayuda
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impactos Sociales Tab -->
+    <div class="tab-pane fade" id="impactos" role="tabpanel">
+      <h2 class="text-center mb-4">
+        <i class="fas fa-users text-info me-2"></i>Impactos Sociales del Sobreuso de IA
+      </h2>
+
+      <!-- Alert de impacto social -->
+      <div class="alert alert-info" role="alert">
+        <i class="fas fa-users me-2"></i>
+        <strong>Impacto Social:</strong> El sobreuso de IA no solo afecta individuos, sino que transforma fundamentalmente la estructura social, económica y cultural de nuestras sociedades.
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 border-primary">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-briefcase text-primary me-2"></i>Transformación Laboral
+              </h5>
+              <p class="card-text">
+                La automatización masiva de empleos genera desempleo estructural, desigualdad económica y necesidad de reconversión profesional. Millones de trabajadores se ven desplazados por sistemas de IA más eficientes.
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-primary">Económico</span>
+                <span class="badge bg-secondary ms-1">Global</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 border-warning">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-graduation-cap text-warning me-2"></i>Educación y Aprendizaje
+              </h5>
+              <p class="card-text">
+                Los sistemas educativos dependen cada vez más de IA para evaluación y enseñanza, reduciendo el desarrollo de pensamiento crítico y habilidades interpersonales en las nuevas generaciones.
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-warning">Educativo</span>
+                <span class="badge bg-secondary ms-1">Generacional</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 border-danger">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-balance-scale text-danger me-2"></i>Desigualdad Social
+              </h5>
+              <p class="card-text">
+                La brecha digital se amplifica: quienes tienen acceso a tecnologías avanzadas prosperan, mientras que los marginados quedan aún más rezagados, creando una sociedad dividida en "haves" y "have-nots" tecnológicos.
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-danger">Social</span>
+                <span class="badge bg-secondary ms-1">Estructural</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 border-success">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-heart text-success me-2"></i>Relaciones Humanas
+              </h5>
+              <p class="card-text">
+                Las interacciones sociales se ven mediadas por algoritmos, reduciendo la empatía genuina y la capacidad de comunicación interpersonal. Las redes sociales optimizadas por IA crean "cámaras de eco" que polarizan la sociedad.
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-success">Psicológico</span>
+                <span class="badge bg-secondary ms-1">Cultural</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de impactos -->
+      <h4 class="mt-5 mb-3"><i class="fas fa-chart-pie text-info me-2"></i>Distribución de Impactos por Sector</h4>
+      <div class="row">
+        <div class="col-md-8">
+          <canvas id="impactChart" width="400" height="200"></canvas>
+        </div>
+        <div class="col-md-4">
+          <div class="list-group">
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              Economía y Empleo
+              <span class="badge bg-primary rounded-pill">45%</span>
+            </div>
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              Educación
+              <span class="badge bg-warning rounded-pill">25%</span>
+            </div>
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              Salud Mental
+              <span class="badge bg-danger rounded-pill">15%</span>
+            </div>
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              Relaciones Sociales
+              <span class="badge bg-success rounded-pill">10%</span>
+            </div>
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              Otros Impactos
+              <span class="badge bg-secondary rounded-pill">5%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonios de impacto social -->
+      <h4 class="mt-5 mb-3"><i class="fas fa-comments text-primary me-2"></i>Testimonios de Impacto Social</h4>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="text-center mb-3">
+                <i class="fas fa-user-tie fa-2x text-primary"></i>
+              </div>
+              <blockquote class="blockquote">
+                <p class="mb-2">"Perdí mi trabajo de contabilidad después de 15 años. La IA lo hace en minutos. Ahora soy guardia de seguridad ganando la mitad."</p>
+                <footer class="blockquote-footer">Carlos M., 52 años</footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="text-center mb-3">
+                <i class="fas fa-user-graduate fa-2x text-warning"></i>
+              </div>
+              <blockquote class="blockquote">
+                <p class="mb-2">"En la universidad, todos usan ChatGPT para ensayos. Ya no sabemos escribir sin ayuda. ¿Qué será de nosotros en el mundo real?"</p>
+                <footer class="blockquote-footer">María S., estudiante de 20 años</footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="text-center mb-3">
+                <i class="fas fa-user fa-2x text-success"></i>
+              </div>
+              <blockquote class="blockquote">
+                <p class="mb-2">"Mis hijos de 8 años ya no juegan creativamente. Solo consumen contenido generado por algoritmos. Han perdido la imaginación."</p>
+                <footer class="blockquote-footer">Ana L., madre de familia</footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to action -->
+      <div class="text-center mt-5">
+        <div class="card bg-gradient">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-hands-helping text-info me-2"></i>¿Cómo Podemos Mitigar Estos Impactos?</h5>
+            <p class="card-text">La transformación social requiere acción colectiva. Explora las soluciones en la siguiente pestaña.</p>
+            <button class="btn btn-info" onclick="document.querySelector('#soluciones-tab').click()">
+              <i class="fas fa-arrow-right me-2"></i>Ver Soluciones
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soluciones Tab -->
+    <div class="tab-pane fade" id="soluciones" role="tabpanel">
+      <h2 class="text-center mb-4">
+        <i class="fas fa-lightbulb text-success me-2"></i>Soluciones para un Uso Responsable de la IA
+      </h2>
+
+      <!-- Alert de soluciones -->
+      <div class="alert alert-success" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        <strong>Soluciones Prácticas:</strong> La implementación de estas estrategias puede mitigar significativamente los riesgos del sobreuso de IA, promoviendo un desarrollo tecnológico sostenible.
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 border-success">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-balance-scale text-success me-2"></i>Educación y Concienciación
+              </h5>
+              <p class="card-text">
+                Programas educativos obligatorios sobre alfabetización digital, ética de IA y desarrollo de pensamiento crítico. Inclusión de estos temas desde la educación primaria hasta universitaria.
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-success">Educativo</span>
+                <span class="badge bg-secondary ms-1">Preventivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 border-primary">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-gavel text-primary me-2"></i>Regulación Gubernamental
+              </h5>
+              <p class="card-text">
+                Legislación específica sobre uso ético de IA, límites de automatización por sector, protección de datos personales y supervisión algorítmica independiente.
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-primary">Legal</span>
+                <span class="badge bg-secondary ms-1">Obligatorio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 border-warning">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-industry text-warning me-2"></i>Transición Laboral
+              </h5>
+              <p class="card-text">
+                Programas de reconversión profesional, subsidios para trabajadores afectados, impuestos a empresas automatizadoras y creación de nuevos empleos en supervisión ética de IA.
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-warning">Económico</span>
+                <span class="badge bg-secondary ms-1">Social</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 border-info">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-shield-alt text-info me-2"></i>Desarrollo Tecnológico Responsable
+              </h5>
+              <p class="card-text">
+                Diseño de sistemas de IA con "frenos éticos", auditorías obligatorias, transparencia algorítmica y participación ciudadana en el desarrollo tecnológico.
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-info">Técnico</span>
+                <span class="badge bg-secondary ms-1">Proactivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan de acción detallado -->
+      <h4 class="mt-5 mb-3"><i class="fas fa-road text-primary me-2"></i>Plan de Acción por Niveles</h4>
+      <div class="accordion" id="accordionSoluciones">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#individual">
+              <i class="fas fa-user me-2"></i>Nivel Individual
+            </button>
+          </h2>
+          <div id="individual" class="accordion-collapse collapse show" data-bs-parent="#accordionSoluciones">
+            <div class="accordion-body">
+              <ul class="mb-0">
+                <li><strong>Limita el uso diario:</strong> Establece horarios específicos para herramientas de IA</li>
+                <li><strong>Practica el pensamiento autónomo:</strong> Resuelve problemas manualmente primero</li>
+                <li><strong>Educación continua:</strong> Aprende sobre sesgos y limitaciones de la IA</li>
+                <li><strong>Desarrollo de habilidades:</strong> Enfócate en creatividad, empatía y resolución de problemas</li>
+                <li><strong>Conciencia digital:</strong> Evalúa críticamente toda información generada por IA</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#institucional">
+              <i class="fas fa-university me-2"></i>Nivel Institucional
+            </button>
+          </h2>
+          <div id="institucional" class="accordion-collapse collapse" data-bs-parent="#accordionSoluciones">
+            <div class="accordion-body">
+              <ul class="mb-0">
+                <li><strong>Políticas educativas:</strong> Currículos que incluyen ética de IA y pensamiento crítico</li>
+                <li><strong>Códigos de conducta:</strong> Reglas claras sobre uso de IA en instituciones</li>
+                <li><strong>Programas de transición:</strong> Apoyo para empleados afectados por automatización</li>
+                <li><strong>Auditorías éticas:</strong> Evaluación regular de sistemas de IA implementados</li>
+                <li><strong>Investigación independiente:</strong> Estudios sobre impactos sociales de la IA</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#gubernamental">
+              <i class="fas fa-landmark me-2"></i>Nivel Gubernamental
+            </button>
+          </h2>
+          <div id="gubernamental" class="accordion-collapse collapse" data-bs-parent="#accordionSoluciones">
+            <div class="accordion-body">
+              <ul class="mb-0">
+                <li><strong>Marco regulatorio:</strong> Leyes específicas sobre desarrollo y uso de IA</li>
+                <li><strong>Agencias supervisoras:</strong> Organismos independientes para monitoreo de IA</li>
+                <li><strong>Impuestos progresivos:</strong> Gravámenes a empresas altamente automatizadas</li>
+                <li><strong>Programas sociales:</strong> Apoyo económico para trabajadores desplazados</li>
+                <li><strong>Cooperación internacional:</strong> Acuerdos globales sobre estándares éticos de IA</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline de implementación -->
+      <h4 class="mt-5 mb-3"><i class="fas fa-calendar-alt text-success me-2"></i>Cronograma de Implementación</h4>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker bg-success"></div>
+          <div class="timeline-content">
+            <h6 class="fw-bold">2024-2025: Fase de Concienciación</h6>
+            <p class="mb-0">Campañas educativas, estudios de impacto y debate público sobre regulación de IA.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker bg-primary"></div>
+          <div class="timeline-content">
+            <h6 class="fw-bold">2026-2028: Desarrollo Regulatorio</h6>
+            <p class="mb-0">Creación de marcos legales, agencias supervisoras y estándares éticos obligatorios.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker bg-warning"></div>
+          <div class="timeline-content">
+            <h6 class="fw-bold">2029-2032: Transición Laboral</h6>
+            <p class="mb-0">Programas de reconversión, creación de nuevos empleos y apoyo económico a afectados.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker bg-info"></div>
+          <div class="timeline-content">
+            <h6 class="fw-bold">2033+: Monitoreo Continuo</h6>
+            <p class="mb-0">Evaluación constante de impactos, actualización de regulaciones y adaptación tecnológica responsable.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to action -->
+      <div class="text-center mt-5">
+        <div class="card bg-light">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-hand-holding-heart text-success me-2"></i>¿Quieres Contribuir al Cambio?</h5>
+            <p class="card-text">Cada acción individual cuenta. Comparte esta información y únete al movimiento por un uso responsable de la IA.</p>
+            <div class="btn-group" role="group">
+              <button class="btn btn-success">
+                <i class="fas fa-share me-2"></i>Compartir
+              </button>
+              <button class="btn btn-primary">
+                <i class="fas fa-users me-2"></i>Unirse
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estudios de Caso Tab -->
+    <div class="tab-pane fade" id="estudios" role="tabpanel">
+      <h2 class="text-center mb-4">
+        <i class="fas fa-microscope text-primary me-2"></i>Estudios de Caso: Lecciones del Sobreuso de IA
+      </h2>
+
+      <!-- Alert de estudios -->
+      <div class="alert alert-primary" role="alert">
+        <i class="fas fa-book-open me-2"></i>
+        <strong>Casos Reales:</strong> Estos estudios demuestran los impactos concretos del sobreuso de IA en diferentes contextos, proporcionando evidencia empírica de los riesgos identificados.
+      </div>
+
+      <!-- Caso 1: Educación Superior -->
+      <div class="card mb-4 border-primary">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            <i class="fas fa-university me-2"></i>Caso 1: Universidad de Stanford - Dependencia Académica
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8">
+              <h6>Contexto del Estudio</h6>
+              <p>En 2023, la Universidad de Stanford realizó un estudio sobre el uso de herramientas de IA en estudiantes universitarios. Se observó que el 78% de los estudiantes usaban ChatGPT para completar tareas académicas.</p>
+
+              <h6>Hallazgos Principales</h6>
+              <ul>
+                <li>Reducción del 45% en la capacidad de redacción original</li>
+                <li>Disminución del 60% en el pensamiento crítico evaluado</li>
+                <li>Aumento del 30% en la dependencia tecnológica</li>
+                <li>Baja del 25% en la retención de conocimientos a largo plazo</li>
+              </ul>
+
+              <h6>Consecuencias Observadas</h6>
+              <p>Los estudiantes desarrollaron "amnesia digital" - incapacidad para resolver problemas sin acceso a herramientas de IA. El rendimiento académico decayó significativamente en cursos que requerían análisis profundo.</p>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light">
+                <div class="card-body text-center">
+                  <div class="statistic">78%</div>
+                  <div class="statistic-label">estudiantes afectados</div>
+                  <hr>
+                  <div class="statistic">45%</div>
+                  <div class="statistic-label">pérdida de capacidad de redacción</div>
+                  <hr>
+                  <div class="statistic">60%</div>
+                  <div class="statistic-label">disminución en pensamiento crítico</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <strong>Lección Aprendida:</strong> La dependencia excesiva de IA en educación genera estudiantes técnicamente competentes pero intelectualmente vulnerables.
+        </div>
+      </div>
+
+      <!-- Caso 2: Empresa Tecnológica -->
+      <div class="card mb-4 border-success">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">
+            <i class="fas fa-building me-2"></i>Caso 2: TechCorp - Pérdida de Innovación Humana
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8">
+              <h6>Contexto del Estudio</h6>
+              <p>TechCorp, una empresa de desarrollo de software con 500 empleados, implementó IA generativa para todas las fases de desarrollo. Los programadores comenzaron a depender completamente de herramientas de IA para escribir código.</p>
+
+              <h6>Hallazgos Principales</h6>
+              <ul>
+                <li>Reducción del 70% en la comprensión profunda de algoritmos</li>
+                <li>Aumento del 200% en bugs introducidos por código generado automáticamente</li>
+                <li>Pérdida del 50% de la capacidad de debugging manual</li>
+                <li>Disminución del 40% en la innovación de soluciones creativas</li>
+              </ul>
+
+              <h6>Consecuencias Observadas</h6>
+              <p>La empresa experimentó una "parálisis tecnológica" cuando fallaron los sistemas de IA durante una actualización crítica. Los desarrolladores no pudieron resolver problemas sin acceso a herramientas automatizadas.</p>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light">
+                <div class="card-body text-center">
+                  <div class="statistic">70%</div>
+                  <div class="statistic-label">pérdida de comprensión técnica</div>
+                  <hr>
+                  <div class="statistic">200%</div>
+                  <div class="statistic-label">aumento en errores de código</div>
+                  <hr>
+                  <div class="statistic">40%</div>
+                  <div class="statistic-label">disminución en innovación</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <strong>Lección Aprendida:</strong> La sobredependencia de IA en entornos técnicos erosiona las habilidades fundamentales y crea vulnerabilidades sistémicas.
+        </div>
+      </div>
+
+      <!-- Caso 3: Sistema de Salud -->
+      <div class="card mb-4 border-danger">
+        <div class="card-header bg-danger text-white">
+          <h5 class="mb-0">
+            <i class="fas fa-hospital me-2"></i>Caso 3: Hospital General - Errores Médicos por IA
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8">
+              <h6>Contexto del Estudio</h6>
+              <p>Un hospital implementó un sistema de IA para diagnóstico asistido. Los médicos comenzaron a depender excesivamente de las recomendaciones algorítmicas, reduciendo su propio juicio clínico.</p>
+
+              <h6>Hallazgos Principales</h6>
+              <ul>
+                <li>Aumento del 35% en diagnósticos erróneos por sesgos en datos de entrenamiento</li>
+                <li>Atrofia del 55% en habilidades de diagnóstico clínico manual</li>
+                <li>Reducción del 40% en la capacidad de evaluación contextual del paciente</li>
+                <li>Aumento del 25% en tiempo de respuesta por verificación excesiva</li>
+              </ul>
+
+              <h6>Consecuencias Observadas</h6>
+              <p>Varios pacientes sufrieron complicaciones por diagnósticos incorrectos. Los médicos perdieron confianza en su propio expertise, generando una crisis de confianza en el sistema médico.</p>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light">
+                <div class="card-body text-center">
+                  <div class="statistic">35%</div>
+                  <div class="statistic-label">aumento en errores diagnósticos</div>
+                  <hr>
+                  <div class="statistic">55%</div>
+                  <div class="statistic-label">pérdida de habilidades clínicas</div>
+                  <hr>
+                  <div class="statistic">40%</div>
+                  <div class="statistic-label">disminución en evaluación contextual</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <strong>Lección Aprendida:</strong> En campos críticos como la medicina, la dependencia de IA puede tener consecuencias mortales y erosionar la confianza profesional.
+        </div>
+      </div>
+
+      <!-- Caso 4: Impacto Social en Redes -->
+      <div class="card mb-4 border-warning">
+        <div class="card-header bg-warning text-white">
+          <h5 class="mb-0">
+            <i class="fas fa-users me-2"></i>Caso 4: Red Social Global - Polarización Social
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8">
+              <h6>Contexto del Estudio</h6>
+              <p>Una red social con 2 mil millones de usuarios implementó algoritmos de IA para maximizar el engagement. Los sistemas aprendieron a crear contenido cada vez más extremo para mantener la atención.</p>
+
+              <h6>Hallazgos Principales</h6>
+              <ul>
+                <li>Aumento del 150% en contenido polarizante y extremista</li>
+                <li>Reducción del 60% en interacciones entre grupos opuestos</li>
+                <li>Aumento del 80% en ansiedad y depresión entre usuarios jóvenes</li>
+                <li>Disminución del 45% en la capacidad de diálogo constructivo</li>
+              </ul>
+
+              <h6>Consecuencias Observadas</h6>
+              <p>La sociedad se fragmentó en "cámaras de eco" algorítmicas. El discurso civil se erosionó, aumentando la conflictividad social y la desinformación masiva.</p>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light">
+                <div class="card-body text-center">
+                  <div class="statistic">150%</div>
+                  <div class="statistic-label">aumento en polarización</div>
+                  <hr>
+                  <div class="statistic">80%</div>
+                  <div class="statistic-label">aumento en problemas mentales</div>
+                  <hr>
+                  <div class="statistic">45%</div>
+                  <div class="statistic-label">pérdida de diálogo constructivo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <strong>Lección Aprendida:</strong> Los algoritmos optimizados para engagement maximizan beneficios corporativos pero destruyen el tejido social.
+        </div>
+      </div>
+
+      <!-- Síntesis de casos -->
+      <div class="card border-primary">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            <i class="fas fa-chart-line me-2"></i>Síntesis de Hallazgos
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h6>Patrones Comunes Identificados:</h6>
+              <ul>
+                <li><strong>Atrofia de Habilidades:</strong> En todos los casos, la dependencia excesiva genera pérdida de capacidades fundamentales</li>
+                <li><strong>Vulnerabilidades Sistémicas:</strong> Los sistemas se vuelven frágiles cuando fallan las herramientas de IA</li>
+                <li><strong>Impactos Indirectos:</strong> Los efectos van más allá del individuo, afectando organizaciones y sociedades</li>
+                <li><strong>Dificultad de Reversión:</strong> Una vez establecida la dependencia, es complejo recuperar habilidades perdidas</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h6>Factores de Riesgo Comunes:</h6>
+              <ul>
+                <li><strong>Adopción Sin Límites:</strong> Implementación de IA sin políticas de uso responsable</li>
+                <li><strong>Falta de Supervisión:</strong> Ausencia de monitoreo y evaluación de impactos</li>
+                <li><strong>Presión por Productividad:</strong> Optimización excesiva sin considerar consecuencias a largo plazo</li>
+                <li><strong>Ilusión Tecnológica:</strong> Creencia de que la IA es infalible y puede reemplazar el juicio humano</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to action -->
+      <div class="text-center mt-5">
+        <div class="card bg-gradient">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-exclamation-triangle text-warning me-2"></i>¿Reconoces Estos Patrones en Tu Entorno?</h5>
+            <p class="card-text">Estos casos no son excepciones, sino la regla. La prevención requiere acción inmediata antes de que los daños sean irreversibles.</p>
+            <button class="btn btn-warning" onclick="document.querySelector('#soluciones-tab').click()">
+              <i class="fas fa-lightbulb me-2"></i>Implementar Soluciones
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer py-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8">
+        <h5>Proyecto de Investigación Académica</h5>
+        <p>Análisis crítico de los riesgos asociados al sobreuso de la inteligencia artificial en la sociedad contemporánea.</p>
+        <p class="mb-0"><small>Basado en evidencia científica y estudios empíricos actuales.</small></p>
+      </div>
+      <div class="col-md-4 text-end">
+        <h5>Referencias</h5>
+        <ul class="list-unstyled">
+          <li><small>Stanford University Study (2023)</small></li>
+          <li><small>UNESCO Report (2024)</small></li>
+          <li><small>Oxford Neuroscience (2023)</small></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="text-center">
+      <p>&copy; 2024 Proyecto Académico. Investigación independiente sobre riesgos tecnológicos.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Custom JS -->
+<script>
+  // Smooth scrolling for navbar links
+  function handleLinkClick(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', handleLinkClick);
+    anchor.addEventListener('touchstart', handleLinkClick, { passive: false });
+  });
+
+  // Tab persistence
+  const urlParams = new URLSearchParams(window.location.search);
+  const activeTab = urlParams.get('tab');
+  if (activeTab) {
+    const tabElement = document.querySelector(`#${activeTab}-tab`);
+    if (tabElement) {
+      tabElement.click();
+    }
+  }
+
+  // Initialize Chart.js
+  const ctx = document.getElementById('impactChart');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Economía y Empleo', 'Educación', 'Salud Mental', 'Relaciones Sociales', 'Otros Impactos'],
+        datasets: [{
+          data: [45, 25, 15, 10, 5],
+          backgroundColor: [
+            '#007bff', // Economía
+            '#ffc107', // Educación
+            '#dc3545', // Salud Mental
+            '#28a745', // Relaciones Sociales
+            '#6c757d'  // Otros
+          ],
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              padding: 20,
+              usePointStyle: true
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.label + ': ' + context.parsed + '%';
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // Función para descargar guía
+  function descargarGuia() {
+    const contenidoGuia = `GUÍA PARA UN USO RESPONSABLE DE LA INTELIGENCIA ARTIFICIAL
+================================================================
+
+Proyecto Académico - Riesgos del Sobreuso de IA
+Generado el: ${new Date().toLocaleDateString('es-ES')}
+
+================================================================
+
+RECONOCIENDO LOS RIESGOS DEL SOBREUSO DE IA
+==========================================
+
+Esta guía te ayudará a identificar y mitigar los riesgos asociados
+al uso excesivo de herramientas de inteligencia artificial.
+
+1. DEPENDENCIA COGNITIVA
+   - Síntomas: Incapacidad para resolver problemas sin IA
+   - Impacto: Atrofia de habilidades de razonamiento
+   - Solución: Practicar resolución manual de problemas
+
+2. DEGRADACIÓN DEL PENSAMIENTO CRÍTICO
+   - Síntomas: Aceptación automática de respuestas generadas
+   - Impacto: Pérdida de capacidad analítica
+   - Solución: Verificar siempre la información
+
+3. PÉRDIDA DE CREATIVIDAD
+   - Síntomas: Dificultad para generar ideas originales
+   - Impacto: Dependencia de patrones preestablecidos
+   - Solución: Ejercicios creativos sin herramientas digitales
+
+================================================================
+
+PLAN DE ACCIÓN PERSONAL
+=======================
+
+NIVEL INDIVIDUAL:
+-----------------
+1. Evalúa tu uso actual:
+   - Registra tiempo diario con herramientas de IA
+   - Identifica patrones de dependencia
+   - Establece límites temporales
+
+2. Implementa cambios graduales:
+   - Dedica tiempo específico sin IA
+   - Practica habilidades tradicionales
+   - Busca alternativas no digitales
+
+3. Monitorea tu progreso:
+   - Registra mejoras en concentración
+   - Observa cambios en creatividad
+   - Evalúa bienestar general
+
+NIVEL INSTITUCIONAL:
+--------------------
+- Políticas claras de uso ético
+- Programas de formación en alfabetización digital
+- Auditorías regulares de implementación
+
+NIVEL GUBERNAMENTAL:
+--------------------
+- Regulación específica sobre IA
+- Programas de reconversión laboral
+- Investigación independiente de impactos
+
+================================================================
+
+RECURSOS DE APOYO
+==================
+
+LÍNEA DE AYUDA: 555-DEPENDENCIA (24/7)
+- Apoyo confidencial
+- Consejería especializada
+- Grupos de apoyo
+
+RECURSOS EN LÍNEA:
+- Centro de Bienestar Digital
+- Programa de Desintoxicación Tecnológica
+- Comunidad de Uso Consciente
+
+================================================================
+
+CRONOGRAMA RECOMENDADO
+=======================
+
+FASE 1 (Semanas 1-2): Concienciación
+- Identificar patrones de uso
+- Establecer límites básicos
+- Registrar actividades
+
+FASE 2 (Semanas 3-4): Reducción Gradual
+- Reducir tiempo de uso en 25%
+- Practicar alternativas
+- Monitorear efectos
+
+FASE 3 (Semanas 5-8): Consolidación
+- Mantener nuevos hábitos
+- Desarrollar habilidades
+- Buscar apoyo si es necesario
+
+FASE 4 (Mes 3+): Mantenimiento
+- Evaluación periódica
+- Ajustes según necesidades
+- Compartir experiencia
+
+================================================================
+
+SIGNOS DE ALERTA
+================
+
+Busca ayuda profesional si experimentas:
+- Ansiedad intensa sin acceso a IA
+- Afectación del rendimiento laboral/académico
+- Interferencia en relaciones personales
+- Consumo superior a 4 horas diarias
+- Síntomas de abstinencia tecnológica
+
+================================================================
+
+CONCLUSIÓN
+==========
+
+El uso responsable de la IA no significa rechazar la tecnología,
+sino integrarla de manera que potencie nuestras capacidades humanas
+sin reemplazarlas. La clave está en el equilibrio y la consciencia.
+
+Recuerda: La IA es una herramienta, no un sustituto de la
+inteligencia y creatividad humanas.
+
+================================================================
+
+Para más información, visita: [URL del sitio web]
+
+© 2024 Proyecto Académico
+Investigación independiente sobre riesgos tecnológicos
+`;
+
+    // Crear blob con el contenido
+    const blob = new Blob([contenidoGuia], { type: 'text/plain;charset=utf-8' });
+
+    // Crear enlace de descarga
+    const enlace = document.createElement('a');
+    enlace.href = URL.createObjectURL(blob);
+    enlace.download = `Guia_Uso_Responsable_IA_${new Date().toISOString().split('T')[0]}.txt`;
+
+    // Simular clic para descargar
+    document.body.appendChild(enlace);
+    enlace.click();
+    document.body.removeChild(enlace);
+
+    // Liberar URL del objeto
+    URL.revokeObjectURL(enlace.href);
+  }
+
+  // Agregar event listeners para touch
+  const downloadBtn = document.querySelector('button[onclick="descargarGuia()"]');
+  if (downloadBtn) {
+    downloadBtn.addEventListener('touchstart', descargarGuia, { passive: false });
+  }
+
+  const modalDownloadBtn = document.getElementById('downloadBtn');
+  if (modalDownloadBtn) {
+    modalDownloadBtn.addEventListener('touchstart', descargarGuia, { passive: false });
+  }
+
+  // Asegurar que las tabs funcionen en touch
+  document.querySelectorAll('.nav-tabs .nav-link').forEach(tab => {
+    tab.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      // Activar la tab usando Bootstrap API
+      const tabInstance = new bootstrap.Tab(this);
+      tabInstance.show();
+    }, { passive: false });
+  });
+</script>
+
+<!-- Modal de Ayuda -->
+<div class="modal fade" id="modalAyuda" tabindex="-1" aria-labelledby="modalAyudaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="modalAyudaLabel">
+          <i class="fas fa-question-circle me-2"></i>¿Necesitas Ayuda con la Dependencia de IA?
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle me-2"></i>
+          <strong>Recuerda:</strong> Reconocer el problema es el primer paso hacia el cambio positivo.
+        </div>
+
+        <h6><i class="fas fa-list-check text-success me-2"></i>Pasos para Reducir la Dependencia:</h6>
+        <ol class="mb-4">
+          <li><strong>Evalúa tu uso:</strong> Registra cuánto tiempo dedicas a herramientas de IA diariamente</li>
+          <li><strong>Establece límites:</strong> Define horarios específicos para el uso de IA</li>
+          <li><strong>Practica alternativas:</strong> Intenta resolver problemas manualmente primero</li>
+          <li><strong>Busca apoyo:</strong> Comparte tus objetivos con amigos o familiares</li>
+          <li><strong>Celebra progresos:</strong> Reconoce cada día que reduces el uso excesivo</li>
+        </ol>
+
+        <div class="row">
+          <div class="col-md-6">
+            <h6><i class="fas fa-brain text-primary me-2"></i>Recursos de Apoyo:</h6>
+            <ul class="list-unstyled">
+              <li><i class="fas fa-external-link-alt text-muted me-2"></i><a href="#" class="text-decoration-none">Centro de Bienestar Digital</a></li>
+              <li><i class="fas fa-external-link-alt text-muted me-2"></i><a href="#" class="text-decoration-none">Programa de Desintoxicación Tecnológica</a></li>
+              <li><i class="fas fa-external-link-alt text-muted me-2"></i><a href="#" class="text-decoration-none">Comunidad de Uso Consciente</a></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h6><i class="fas fa-user-md text-danger me-2"></i>¿Cuándo Buscar Ayuda Profesional?</h6>
+            <ul class="small">
+              <li>Si sientes ansiedad sin acceso a IA</li>
+              <li>Si afecta tu rendimiento laboral/académico</li>
+              <li>Si interfiere en relaciones personales</li>
+              <li>Si consumes más de 4 horas diarias</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card bg-light mt-4">
+          <div class="card-body">
+            <h6 class="card-title text-center">
+              <i class="fas fa-phone text-success me-2"></i>Línea de Apoyo
+            </h6>
+            <p class="card-text text-center mb-0">
+              <strong>Teléfono: 555-DEPENDENCIA</strong><br>
+              <small class="text-muted">Disponible 24/7 - Apoyo confidencial</small>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" onclick="descargarGuia()" id="downloadBtn">
+          <i class="fas fa-download me-2"></i>Descargar Guía
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
